@@ -70,7 +70,7 @@ LIMIT 20 OFFSET ?
 
 만약 새로운 행이 삽입되고 (지금 기준) 다음 페이지를 조회하는 경우에는 중복되는 데이터가 발생할 수 있음!
 
-![Image](https://github.com/user-attachments/assets/9cb3d5f9-f06e-4a88-a0e2-bd09b7586192)
+![Image](https://github.com/user-attachments/assets/9fab03eb-3d15-4cca-b42c-8bd1b25c565c)
 
 예시 그림 (여기서는 10번행이 중복됨)
 
@@ -89,7 +89,7 @@ LIMIT 20 OFFSET ?
 - 조회 시작 부분을 인덱스를 기준으로 바로 판단해서 매번 첫 페이지만 읽도록 하는 방식
     - (Jpa는 @Id에 해당하는 컬럼 (pk) 를 인덱스로 자동 설정해 줌)
 
-![Image](https://github.com/user-attachments/assets/a7f39f52-44a9-4498-81de-56ae92c9d948)
+![Image](https://github.com/user-attachments/assets/5aeb8c10-9c6f-4b3d-b784-11acc75d57dd)
 
 no-offset 페이지네이션 동작 방식
 
@@ -126,21 +126,21 @@ LIMIT 20;
 
 1. 기존 방식 (첫 페이지 조회) : 60ms 소요
 
-![Image](https://github.com/user-attachments/assets/6e99ae0a-ce04-4256-a2bb-02ee83c1631c)
+![Image](https://github.com/user-attachments/assets/b5193b77-9907-43d7-956b-0740562f2b13)
 
 1. 기존 방식 (마지막 페이지 조회) : 1s 54ms 소요
 
-![Image](https://github.com/user-attachments/assets/bfa22d1c-2b30-409d-87db-f6f221e9cfd4)
+![Image](https://github.com/user-attachments/assets/e70bbc49-3474-4ab0-9ca8-00db8252a7df)
 
 ⇒ 기존 방식에서는 페이지가 뒤로 갈 수록 소요 시간이 많이 차이남을 확인 가능함
 
 1. no-offset 방식 (첫 페이지 조회) : 39ms 소요
 
-![Image](https://github.com/user-attachments/assets/c4c3c6af-78c8-4dd3-a54d-1fbf31f80750)
+![Image](https://github.com/user-attachments/assets/696c26d5-401e-49a1-94e8-2072116d9b8a)
 
 1. no-offset 방식 (마지막 페이지 조회) : 40ms 소요
 
-![Image](https://github.com/user-attachments/assets/c5b3ebb2-a10e-4278-9b8a-5d22e365e28e)
+![Image](https://github.com/user-attachments/assets/a20a2aab-cddc-470d-9158-51e6f59ffcca)
 
 데이터 소실로 인해 chat_message_id < 99 로 적은 것 (위의 마지막 페이지 조회와 조회 결과는 동일)
 
