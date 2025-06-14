@@ -126,21 +126,21 @@ LIMIT 20;
 
 1. 기존 방식 (첫 페이지 조회) : 60ms 소요
 
-![Image](https://github.com/user-attachments/assets/b5193b77-9907-43d7-956b-0740562f2b13)
+![Image](https://github.com/user-attachments/assets/c9ad1c7f-cfb5-45f2-b319-c0aec6a88dc9)
 
 1. 기존 방식 (마지막 페이지 조회) : 1s 54ms 소요
 
-![Image](https://github.com/user-attachments/assets/e70bbc49-3474-4ab0-9ca8-00db8252a7df)
+![Image](https://github.com/user-attachments/assets/9ce100a8-fe35-45d4-b90d-6e89ed5116e9)
 
 ⇒ 기존 방식에서는 페이지가 뒤로 갈 수록 소요 시간이 많이 차이남을 확인 가능함
 
 1. no-offset 방식 (첫 페이지 조회) : 39ms 소요
 
-![Image](https://github.com/user-attachments/assets/696c26d5-401e-49a1-94e8-2072116d9b8a)
+![Image](https://github.com/user-attachments/assets/03fa9cbe-ffb3-4bb6-8839-2c93dc760a95)
 
 1. no-offset 방식 (마지막 페이지 조회) : 40ms 소요
 
-![Image](https://github.com/user-attachments/assets/a20a2aab-cddc-470d-9158-51e6f59ffcca)
+![Image](https://github.com/user-attachments/assets/4c72dce3-e91a-4d45-801b-1b96040d73e6)
 
 데이터 소실로 인해 chat_message_id < 99 로 적은 것 (위의 마지막 페이지 조회와 조회 결과는 동일)
 
@@ -295,11 +295,11 @@ public ResponseEntity<ChatMessageResponseWrapperDto> findChatRoom(
 
 - 기존 조회 api 호출
 
-![Image](https://github.com/user-attachments/assets/e7bcfbee-8ab1-4ff8-a3f8-50f701274d8e)
+![Image](https://github.com/user-attachments/assets/177afea1-854d-49c5-991b-e69cba3252ae)
 
 - no-offset 방식으로 변경한 조회 api 호출
 
-![Image](https://github.com/user-attachments/assets/6e17ce7f-245e-4b3f-8de5-8a932b31396f)
+![Image](https://github.com/user-attachments/assets/491f579e-0a72-4b36-b9e9-192b6cd9d5a7)
 
 ⇒ 2.84s → 85ms로 성능 개선 확인!
 
@@ -389,11 +389,11 @@ class ChatMessageRepositoryTest {
 
 - 성능 개선 전 조회 시간 체크
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/d85fd78d-de88-4966-9b27-62e3e2e8c2a0/d0f51f13-9a88-408f-a0ed-e49c0fc3b7ee/image.png)
+![Image](https://github.com/user-attachments/assets/d4d5d1cd-531e-40c2-ab72-3359fa65c71c)
 
 - 성능 개선 후 조회 시간 체크
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/d85fd78d-de88-4966-9b27-62e3e2e8c2a0/accc69dc-5efa-46ac-967d-906ae0e6d9c6/image.png)
+![Image](https://github.com/user-attachments/assets/4ed6b6d3-9758-4bae-9810-75b21824d3c0)
 
 ---
 
