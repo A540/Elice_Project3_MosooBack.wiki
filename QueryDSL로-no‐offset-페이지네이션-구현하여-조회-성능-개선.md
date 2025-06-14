@@ -6,11 +6,11 @@
 - 데이터가 많아지면 느려지는 문제를 확인해보기 위해 아래의 과정대로 1,000,000개의  데이터를 삽입하고 테스트를 진행함
     1. 채팅 메시지 테이블에 1,000,000개의 샘플 데이터를 삽입
     
-    ![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/d85fd78d-de88-4966-9b27-62e3e2e8c2a0/8d7db43b-82cc-4c9f-a3aa-349622eaf0af/image.png)
+    ![Image](https://github.com/user-attachments/assets/25a74193-f55e-4067-b17c-1fd7756104a0)
     
     1. 가장 마지막 20개의 채팅 조회
     
-    ![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/d85fd78d-de88-4966-9b27-62e3e2e8c2a0/4429140c-25dd-4075-9550-076dd6e2babb/image.png)
+    ![Image](https://github.com/user-attachments/assets/ed554c64-c465-4ce7-8df1-504d7b543768)
     
     ⇒ 백만개의 데이터 (생성일 기준 내림차순) 중 가장 마지막에 해당하는 20개를 조회할 때 2.08초가 소요됨
     
@@ -40,7 +40,7 @@ LIMIT 20 OFFSET ?
 
 - offset을 사용하는 페이지네이션에 대한 분석
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/d85fd78d-de88-4966-9b27-62e3e2e8c2a0/a4e06fed-90c8-49f4-8319-33aa4c228933/image.png)
+![Image](https://github.com/user-attachments/assets/9cb3d5f9-f06e-4a88-a0e2-bd09b7586192)
 
 (full-scan 방식)
 
@@ -70,7 +70,7 @@ LIMIT 20 OFFSET ?
 
 만약 새로운 행이 삽입되고 (지금 기준) 다음 페이지를 조회하는 경우에는 중복되는 데이터가 발생할 수 있음!
 
-![예시 그림 (여기서는 10번행이 중복됨)](https://prod-files-secure.s3.us-west-2.amazonaws.com/d85fd78d-de88-4966-9b27-62e3e2e8c2a0/b5dc2809-be2f-4c90-94b8-8c9693bf3e4e/image.png)
+![Image](https://github.com/user-attachments/assets/9cb3d5f9-f06e-4a88-a0e2-bd09b7586192)
 
 예시 그림 (여기서는 10번행이 중복됨)
 
@@ -89,7 +89,7 @@ LIMIT 20 OFFSET ?
 - 조회 시작 부분을 인덱스를 기준으로 바로 판단해서 매번 첫 페이지만 읽도록 하는 방식
     - (Jpa는 @Id에 해당하는 컬럼 (pk) 를 인덱스로 자동 설정해 줌)
 
-![no-offset 페이지네이션 동작 방식](https://prod-files-secure.s3.us-west-2.amazonaws.com/d85fd78d-de88-4966-9b27-62e3e2e8c2a0/0cbdcbd0-9608-48a1-8759-f9ae91016383/image.png)
+![Image](https://github.com/user-attachments/assets/a7f39f52-44a9-4498-81de-56ae92c9d948)
 
 no-offset 페이지네이션 동작 방식
 
@@ -126,21 +126,21 @@ LIMIT 20;
 
 1. 기존 방식 (첫 페이지 조회) : 60ms 소요
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/d85fd78d-de88-4966-9b27-62e3e2e8c2a0/86852757-e01b-4fff-8414-0686123a4e9e/image.png)
+![Image](https://github.com/user-attachments/assets/6e99ae0a-ce04-4256-a2bb-02ee83c1631c)
 
 1. 기존 방식 (마지막 페이지 조회) : 1s 54ms 소요
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/d85fd78d-de88-4966-9b27-62e3e2e8c2a0/6f70c1f5-dfe5-429a-96d2-5129d56b4bbc/image.png)
+![Image](https://github.com/user-attachments/assets/bfa22d1c-2b30-409d-87db-f6f221e9cfd4)
 
 ⇒ 기존 방식에서는 페이지가 뒤로 갈 수록 소요 시간이 많이 차이남을 확인 가능함
 
 1. no-offset 방식 (첫 페이지 조회) : 39ms 소요
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/d85fd78d-de88-4966-9b27-62e3e2e8c2a0/1bdbcb98-d1a1-436c-bdc1-0cfafca93dc6/image.png)
+![Image](https://github.com/user-attachments/assets/c4c3c6af-78c8-4dd3-a54d-1fbf31f80750)
 
 1. no-offset 방식 (마지막 페이지 조회) : 40ms 소요
 
-![데이터 소실로 인해 chat_message_id < 99 로 적은 것 (위의 마지막 페이지 조회와 조회 결과는 동일)](https://prod-files-secure.s3.us-west-2.amazonaws.com/d85fd78d-de88-4966-9b27-62e3e2e8c2a0/da980efb-04d9-49d4-b52f-6dd384246fb9/image.png)
+![Image](https://github.com/user-attachments/assets/c5b3ebb2-a10e-4278-9b8a-5d22e365e28e)
 
 데이터 소실로 인해 chat_message_id < 99 로 적은 것 (위의 마지막 페이지 조회와 조회 결과는 동일)
 
@@ -154,11 +154,6 @@ LIMIT 20;
 ---
 
 마지막 페이지 조회 기준으로 기존 방식 대비 no-offset 방식으로 약 96.2% 성능 개선 가능!
-
-$$
-\text{기존방식의 측정시간: }1054 \text{ ms}\\\text{개선방식의 측정시간: }40 \text{ ms}\\\text{개선 시간: }1054 \text{ ms} - 40 \text{ ms} = 1014 \text{ ms}\\\text{개선 비율} = \left( \frac{\text{개선된 시간}}{\text{기존 시간}} \right) \times 100 = \left( \frac{1014 \text{ ms}}{1054 \text{ ms}} \right) \times 100 \\= 96.2\%
-
-$$
 
 </aside>
 
@@ -300,11 +295,11 @@ public ResponseEntity<ChatMessageResponseWrapperDto> findChatRoom(
 
 - 기존 조회 api 호출
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/d85fd78d-de88-4966-9b27-62e3e2e8c2a0/7d53dc3c-1c10-4adf-b08f-b53ca50cbe16/image.png)
+![Image](https://github.com/user-attachments/assets/e7bcfbee-8ab1-4ff8-a3f8-50f701274d8e)
 
 - no-offset 방식으로 변경한 조회 api 호출
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/d85fd78d-de88-4966-9b27-62e3e2e8c2a0/52589abb-f656-4eb1-b79c-fe30d28ea609/image.png)
+![Image](https://github.com/user-attachments/assets/6e17ce7f-245e-4b3f-8de5-8a932b31396f)
 
 ⇒ 2.84s → 85ms로 성능 개선 확인!
 
